@@ -154,6 +154,7 @@ case $1 in
 			| os2-emx* \
 			| rtmk-nova* \
 			| storm-chaos* \
+			| strata-* \
 			| uclinux-gnu* \
 			| uclinux-uclibc* \
 			| windows-* )
@@ -1535,6 +1536,10 @@ EOF
 		kernel=managarm
 		os=`echo "$basic_os" | sed -e 's|managarm|mlibc|'`
 		;;
+	strata*)
+		kernel=strata
+		os=`echo "$basic_os" | sed -e 's|strata|folios|'`
+		;;
 	*)
 		kernel=
 		os=$basic_os
@@ -2011,6 +2016,7 @@ case $os in
 	| emx* \
 	| es* \
 	| fiwix* \
+	| folios* \
 	| freebsd* \
 	| fuchsia* \
 	| genix* \
@@ -2254,6 +2260,8 @@ case $kernel-$os-$obj in
 	os2-emx-)
 		;;
 	rtmk-nova-)
+		;;
+	strata-folios*-)
 		;;
 	*-eabi*- | *-gnueabi*-)
 		;;
